@@ -1,0 +1,28 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and local environment files
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Coursework archives, backups, generated files
+*.zip
+*.rar
+*.7z
+*.bak
+*.class
+
+# Lecture notes, reports, recordings, and private submission material
+*.doc
+*.docx
+*.pdf
+*.ppt
+*.pptx
+*.mp4
+*.mov
+*.url
+

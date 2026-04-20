@@ -1,0 +1,137 @@
+/* colours */
+:root {
+    --indigo-dark: #090b28;
+    --indigo-main: #1c1f5c;
+    --indigo-bright: #4a4fff;
+    --indigo-accent: #21e6ff;
+    --text: #f5f7ff;
+    --danger: #ff4d6a;
+}
+
+/* reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* background */
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #3f46ff 0, transparent 55%),
+        radial-gradient(circle at bottom right, #00d4ff 0, transparent 55%),
+        linear-gradient(145deg, var(--indigo-dark), var(--indigo-main));
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+/* container */
+.app-wrapper {
+    max-width: 600px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 30px rgba(50,50,200,0.4);
+}
+
+/* header text */
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #b7bbff;
+}
+
+/* inner card */
+.card {
+    background: rgba(10, 10, 50, 0.8);
+    padding: 14px;
+    border-radius: 12px;
+}
+
+/* input area */
+.input-area {
+    margin-bottom: 10px;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+#item-input {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(8,10,40,0.9);
+    border: 1px solid rgba(150,150,255,0.4);
+    color: var(--text);
+}
+
+/* add button */
+#add-btn {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--indigo-bright), var(--indigo-accent));
+    font-weight: bold;
+}
+
+/* list */
+#grocery-list {
+    list-style-type: disc;
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+/* item row */
+#grocery-list li {
+    position: relative;
+    padding: 4px 36px 4px 4px;
+    background: rgba(12,12,60,0.6);
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+/* remove button */
+.remove-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 999px;
+    padding: 2px 8px;
+    cursor: pointer;
+    background: rgba(255, 77, 106, 0.1);
+    color: var(--danger);
+}
+
+/* show list button */
+#show-btn {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: rgba(33, 230, 255, 0.15);
+    color: var(--text);
+}
+
+/* output paragraph */
+#list-output {
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+/* phone tweaks */
+@media (max-width: 480px) {
+    #add-btn { padding: 6px 10px; font-size: 0.8rem; }
+    #show-btn { font-size: 0.85rem; }
+}

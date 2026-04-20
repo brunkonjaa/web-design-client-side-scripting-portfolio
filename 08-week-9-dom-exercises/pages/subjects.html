@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Subjects & Grades - Brunkonjaa's Lab 9</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header small">
+    <div class="container">
+      <h1>Subjects & Grades</h1>
+      <a class="back" href="../index.html">← Back</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Enter your subjects and marks</h2>
+      <label for="numSubjects">How many subjects?</label>
+      <input id="numSubjects" type="number" min="1" max="20" value="3" aria-label="Number of subjects">
+      <button id="makeForm" class="secondary" aria-controls="fields">Create Fields</button>
+
+      <form id="marksForm" class="marksForm" hidden>
+        <div id="fields" aria-live="polite"></div>
+        <button type="submit">Calculate</button>
+      </form>
+
+      <div id="output" class="result" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="../js/subjects.js"></script>
+  <script src="../js/login.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/shortcuts.js"></script>
+</body>
+</html>

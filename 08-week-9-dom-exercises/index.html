@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Brunkonjaa's Lab 9 - Shadow Moses Darpa Project</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loginOverlay" class="overlay" aria-hidden="false">
+    <div class="login-card">
+      <div class="site-name">Brunkonjaa's Lab 9 - Shadow Moses Darpa Project</div>
+      <h2>Welcome</h2>
+      <p class="muted">Please enter your name and age. No entrance for persons under 18.</p>
+      <form id="loginForm">
+        <label for="visitorName">Name (letters only)</label>
+        <input id="visitorName" name="visitorName" type="text" inputmode="text" autocomplete="name" required maxlength="50">
+
+        <label for="visitorAge">Age (numbers only)</label>
+        <input id="visitorAge" name="visitorAge" type="text" inputmode="numeric" autocomplete="bday" required maxlength="3">
+
+        <div class="login-actions">
+          <button type="submit" class="secondary">Enter</button>
+        </div>
+        <div id="loginMessage" class="result" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Brunkonjaa's Lab 9 - Shadow Moses Darpa Project</h1>
+      <div class="header-controls">
+        <button id="themeToggle" aria-pressed="false" title="Toggle theme (T)">Theme</button>
+      </div>
+      <p class="lead">A small site with 3 JS exercises: lyrics, game, and grades.</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <a class="card" href="pages/bottles.html">
+      <h2>99 Bottles of Beer</h2>
+      <p>Generates all lyrics for the classic song.</p>
+    </a>
+
+    <a class="card" href="pages/rps.html">
+      <h2>Rock Paper Scissors (Best of 3)</h2>
+      <p>Play up to 3 rounds, stops early if you win. Computer changes guess each round.</p>
+    </a>
+
+    <a class="card" href="pages/subjects.html">
+      <h2>Subjects & Grades</h2>
+      <p>Enter number of subjects and marks; get totals, average, and letter grade.</p>
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© Brunkonjaa — Lab 9</div>
+  </footer>
+  <script src="js/login.js"></script>
+  <!-- Retractable footer script -->
+  <script src="js/footer.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/shortcuts.js"></script>
+</body>
+</html>

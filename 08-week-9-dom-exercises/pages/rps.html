@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rock Paper Scissors - Brunkonjaa's Lab 9</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header small">
+    <div class="container">
+      <h1>Rock Paper Scissors — Best of 3</h1>
+      <a class="back" href="../index.html">← Back</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div id="game">
+        <p>Rounds played: <span id="rounds">0</span> / 3</p>
+        <div class="choices">
+          <button data-choice="rock">Rock</button>
+          <button data-choice="paper">Paper</button>
+          <button data-choice="scissors">Scissors</button>
+        </div>
+        <div id="result" class="result"></div>
+        <div id="score" class="score">You: 0 — Computer: 0</div>
+        <button id="reset" class="secondary">Reset Game</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/rps.js"></script>
+  <script src="../js/login.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/shortcuts.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/**
+ * Bootstrap Components Demo
+ * 31.10.2025
+ * Bruno Suric
+ * Custom Styles
+ 
+ */
+
+/* Global Styles */
+
+/* Add padding to bottom of body to prevent content from being cut off */
+body {
+    padding-bottom: 50px;
+}
+
+/* Ensure smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Carousel Styles */
+
+/* Set fixed height for carousel images and ensure they cover the area properly */
+.carousel-item img {
+    height: 500px;
+    object-fit: cover; /* Ensures images maintain aspect ratio while filling space */
+    width: 100%;
+}
+
+/* Add shadow effect to carousel for depth */
+.carousel {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Section Styles */
+
+/* Styling for section titles throughout the page */
+.section-title {
+    margin-top: 40px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Hero Section */
+
+/* Custom styling for the hero banner at the top */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 0;
+}
+
+/* Card Styles */
+
+/* Add subtle shadow to cards for better visual hierarchy */
+.card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+/* Add hover effect to cards */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Accordion Styles */
+
+/* Add spacing around the accordion container */
+.accordion {
+    margin-bottom: 30px;
+}
+
+/* Style accordion buttons for better readability */
+.accordion-button {
+    font-weight: 500;
+}
+
+/* Customize focus state for accordion buttons */
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(0, 0, 0, 0.125);
+}
+
+/* Navbar Styles */
+
+/* Add shadow to navbar for depth */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Style navbar brand text */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Footer Styles */
+
+/* Ensure footer stays at bottom and has proper styling */
+footer {
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Responsive Design */
+
+/* Adjustments for tablet and smaller screens */
+@media (max-width: 768px) {
+    /* Reduce carousel height on smaller screens */
+    .carousel-item img {
+        height: 300px;
+    }
+    
+    /* Adjust hero section padding */
+    .hero-section {
+        padding: 50px 0;
+    }
+    
+    /* Reduce section title margins */
+    .section-title {
+        margin-top: 30px;
+        margin-bottom: 20px;
+        font-size: 1.75rem;
+    }
+}
+
+/* Adjustments for mobile phones */
+@media (max-width: 576px) {
+    /* Further reduce carousel height */
+    .carousel-item img {
+        height: 200px;
+    }
+    
+    /* Adjust section title size */
+    .section-title {
+        font-size: 1.5rem;
+    }
+}

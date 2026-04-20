@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grocery List</title>
+
+    <!-- makes page scale on phone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- css file -->
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <!-- whole app wrapper -->
+    <div class="app-wrapper">
+
+        <!-- title -->
+        <header>
+            <h1>Grocery List</h1>
+            <p class="subtitle">Add food, coffee, whatever</p>
+        </header>
+
+        <!-- input + list -->
+        <section class="card">
+
+            <!-- typing box + add button -->
+            <div class="input-area">
+                <label for="item-input">Add item</label>
+                <div class="input-row">
+                    <input type="text" id="item-input" placeholder="milk, eggs, pizza">
+                    <button id="add-btn">Add</button>
+                </div>
+            </div>
+
+            <!-- list -->
+            <h2>Your items</h2>
+            <ul id="grocery-list"></ul>
+
+            <!-- show full list button -->
+            <button id="show-btn">Show full list</button>
+
+            <!-- text output of list -->
+            <p id="list-output"></p>
+        </section>
+
+        <!-- footer line -->
+        <footer>
+            <p>Week 10 Arrays</p>
+        </footer>
+
+    </div>
+
+    <!-- js file -->
+    <script src="js/grocery.js"></script>
+</body>
+</html>

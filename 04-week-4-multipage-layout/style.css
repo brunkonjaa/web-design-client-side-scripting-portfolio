@@ -1,0 +1,166 @@
+/* === global layout === */
+html, body {
+  height: 100%; /* added this to make page fill the screen height */
+  margin: 0; /* added this to remove white browser margins */
+  padding: 0; /* added this to remove default spacing */
+  background-color: #d8c3a5; /* added this to match beige background */
+  font-family: Aptos, sans-serif; /* added this for clean readable text */
+  color: #333; /* added this for dark grey text */
+  display: flex; /* added this to structure header, main, footer */
+  flex-direction: column; /* added this to stack elements vertically */
+  min-height: 100vh; /* added this to keep footer at bottom */
+}
+
+/* === header === */
+#header {
+  background-color: #8b8441; /* added this olive green color to match theme */
+  display: flex; /* added this to align logo and links horizontally */
+  justify-content: space-between; /* added this to space logo and navigation */
+  align-items: center; /* added this to center header items vertically */
+  padding: 10px 40px; /* added this for even spacing inside header */
+}
+
+#header1 img {
+  width: 60px; /* added this to fix logo size */
+  height: 60px; /* added this for consistent logo height */
+  border-radius: 10px; /* added this to make logo corners rounded */
+}
+
+#header2 {
+  display: flex; /* added this to place links side by side */
+  justify-content: center; /* added this to center nav links */
+  align-items: center; /* added this to align vertically */
+  gap: 30px; /* added this to create space between links */
+}
+
+.link a {
+  color: white; /* added this to make nav links white */
+  text-decoration: none; /* added this to remove underlines */
+  font-size: 20px; /* added this for larger readable text */
+  font-weight: bold; /* added this to make links stand out */
+}
+
+.link a:hover {
+  text-decoration: underline; /* added this simple hover effect */
+}
+
+/* === main section === */
+main {
+  flex: 1; /* added this so main grows between header and footer */
+  overflow-y: auto; /* added this so content can scroll */
+  padding: 40px 20px; /* added this for space around text */
+  background-color: #d8c3a5; /* added this for uniform beige color */
+  display: flex; /* added this to center the text block */
+  justify-content: center; /* added this to center horizontally */
+  align-items: flex-start; /* added this to start content from top */
+}
+
+.main-content {
+  max-width: 900px; /* added this to limit text width for readability */
+  text-align: center; /* added this to center text */
+}
+
+main h2 {
+  font-size: 40px; /* added this for big page titles */
+  margin-bottom: 20px; /* added this for space below heading */
+}
+
+main h3 {
+  margin-top: 30px; /* added this for space above subheadings */
+  color: #3b3a2e; /* added this to match tone of other pages */
+}
+
+main p {
+  line-height: 1.6; /* added this to improve readability */
+  font-size: 16px; /* added this for consistent paragraph size */
+  margin-bottom: 15px; /* added this for even paragraph spacing */
+}
+
+/* === contact page form === */
+form input[type="text"],
+form input[type="email"],
+form textarea {
+  width: 90%; /* added this to shorten input width */
+  display: block; /* added this to stack input boxes */
+  margin: 10px auto; /* added this to center form fields */
+  padding: 10px; /* added this for spacing inside input boxes */
+  font-size: 16px; /* added this for readable text */
+  border-radius: 20px; /* added this for smooth corners */
+  border: none; /* added this to remove borders */
+  text-align: center; /* added this to center input text */
+  box-sizing: border-box; /* added this to keep consistent width */
+}
+
+form textarea {
+  height: 80px; /* added this to control textarea height */
+  resize: none; /* added this to prevent manual resize */
+  display: flex; /* added this for vertical centering */
+  align-items: center; /* added this to vertically center text */
+  justify-content: center; /* added this to horizontally center text */
+  line-height: 1.4; /* added this to improve text spacing */
+}
+
+button, input[type="submit"] {
+  background-color: #8b8441; /* added this olive color for button */
+  color: white; /* added this for white text on button */
+  border: none; /* added this to remove borders */
+  border-radius: 10px; /* added this for rounded edges */
+  padding: 8px 20px; /* added this to make button easier to click */
+  cursor: pointer; /* added this to show pointer cursor */
+}
+
+button:hover, input[type="submit"]:hover {
+  background-color: #7a7338; /* added this slightly darker hover shade */
+}
+
+/* === opening hours section === */
+.opening-hours {
+  margin-top: 30px; /* added this for space above opening hours */
+  font-size: 16px; /* added this for clear text */
+  color: #333; /* added this to match overall text color */
+}
+
+.opening-hours h3 {
+  font-weight: bold; /* added this to emphasize the title */
+  margin-bottom: 10px; /* added this for space below title */
+}
+
+/* === footer === */
+footer {
+  background-color: #8b8441; /* added this olive background */
+  color: white; /* added this for contrast */
+  text-align: center; /* added this to center footer text */
+  padding: 10px; /* added this to create even spacing */
+  font-size: 14px; /* added this to make text small but clear */
+}
+/* added side form for history page */
+.side-form {
+  width: 20%; /* set width for side boxes */
+  background-color: #d8c3a5; /* same beige as page */
+  border: 2px solid #8b8441; /* subtle olive border */
+  border-radius: 15px; /* rounded corners */
+  padding: 15px; /* inner spacing */
+  box-shadow: inset 0 0 5px #8b8441; /* soft inner shadow */
+  text-align: center; /* center content */
+  height: fit-content; /* adjust height to content */
+}
+
+.left-form {
+  margin-right: 30px; /* space between left form and main text */
+}
+
+.right-form {
+  margin-left: 30px; /* space between right form and main text */
+}
+
+/* updated main layout to support side forms */
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 20px;
+  background-color: #d8c3a5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px; /* added this to space the three columns evenly */
+}

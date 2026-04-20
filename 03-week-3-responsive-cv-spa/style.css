@@ -1,0 +1,190 @@
+/* Root / light mode variables */
+:root {
+  --bg: #f2f0ec;
+  --text: #2e2e2e;
+  --accent: #a89f91;
+  --highlight: #8d6e63;
+  --card-bg: #e6e2dc;
+  --link-hover: #6d4c41;
+}
+
+/* Dark mode overrides */
+body.dark {
+  --bg: #121212;
+  --text: #e0e0e0;
+  --accent: #2c2c2c;
+  --highlight: #e0b973;
+  --card-bg: #1e1e1e;
+  --link-hover: #f0a85a;
+}
+
+/* Global resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+/* Theme toggle container */
+.theme-toggle-container {
+  text-align: right;
+  padding: 1rem;
+}
+
+/* Toggle Switch */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: bold;
+  gap: 0.5rem;
+}
+
+.theme-switch input {
+  display: none;
+}
+
+.slider {
+  width: 40px;
+  height: 20px;
+  background-color: #ccc;
+  border-radius: 20px;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 2px;
+  left: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+input:checked + .slider {
+  background-color: #666;
+}
+
+input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* Navigation bar */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  background-color: var(--accent);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin: 0 1rem;
+  transition: background-color 0.3s ease;
+}
+
+body.dark .nav {
+  background-color: #4a4a4a;  /* your lighter dark gray choice */
+}
+
+.nav a {
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover {
+  border-bottom-color: var(--link-hover);
+}
+
+/* View container */
+.view-container {
+  max-width: 800px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+/* Each view (section) */
+.view {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.view.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Headings */
+h1, h2 {
+  margin-bottom: 0.75rem;
+  color: var(--highlight);
+}
+
+h1 {
+  font-size: 2em;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.5em;
+}
+
+/* Lists */
+ul, ol {
+  margin: 0.5rem 0 1rem 1.25rem;
+}
+
+.experience-list {
+  list-style-type: disc;
+}
+
+.skills-list {
+  list-style-type: square;
+}
+
+/* The “line-break” for your “(in progress)” alignment */
+.line-break {
+  display: block;
+  margin-left: 1.2rem; /* aligns under text, not under bullet */
+  color: var(--text);
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .nav {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  h1 {
+    font-size: 1.6em;
+  }
+  h2 {
+    font-size: 1.3em;
+  }
+}

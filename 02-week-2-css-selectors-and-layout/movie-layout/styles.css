@@ -1,0 +1,105 @@
+/* Base layout and typography */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui;
+  line-height: 1.6;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 2rem 1rem 4rem;
+}
+
+header, main, footer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Reusable class for sentences under headings */
+.lead {
+  font-style: italic;
+  text-align: center;
+  opacity: 0.9;
+  margin: 0.25rem 0 1.5rem;
+}
+
+/* Unique styles - ID selector */
+#page-title {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin: 0.25rem 0 0.25rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #1e293b, #0b3c5d);
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Headings */
+h2 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  border-bottom: 1px dashed #334155;
+  padding-bottom: 0.25rem;
+}
+
+/* Lists */
+.media-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.65rem;
+}
+
+.media-list > li {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #334155;
+  border-radius: 0.6rem;
+  background: #111827;         /* gray */
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.media-list > li:hover {
+  transform: translateY(-2px);	/* Smooth temporary movement without breaking layout - hover effect */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Genre classes — distinct styles per requirement */
+.comedy   { color: #22c55e; font-weight: 600; }    /* green */
+.action   { color: #ef4444; font-weight: 800; }    /* red + bold */
+.romance  { color: #a855f7; font-style: italic; }  /* purple + italic */
+.horror   { color: #f59e0b; text-decoration: underline; text-decoration-thickness: 2px; } /* amber + underline */
+.thriller { color: #38bdf8; letter-spacing: 0.6px; }   /* sky */
+.animated { color: #eab308; text-shadow: 0 0 6px rgba(234,179,8,0.35); } /* golden pop */
+
+/* One movie/show with a unique ID (special style) */
+#golden-pick {
+  color: #ffd700;               /* gold text */
+  font-size: 1.1rem;            /* slightly larger */
+  border-color: #b45309;        /* warm border */
+  background: linear-gradient(135deg, #1f2937, #111827);
+  box-shadow: 0 8px 24px rgba(255,215,0,0.12);
+}
+
+/* Footer */
+.smallprint {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Make list links inherit genre colors */
+.media-list a {
+  color: inherit;
+  text-decoration: none;
+}
+.media-list a:hover {
+  text-decoration: underline;
+}
+
+/* Sci-fi genre color (you use .sci-fi in TV shows) */
+.sci-fi { color: #60a5fa; } /* light azure */

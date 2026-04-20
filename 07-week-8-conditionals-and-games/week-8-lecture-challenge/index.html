@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!--
+  Welcome Portal
+  - Simple single-page form to collect a user's name and age
+  - Behavior and validation are handled by `scripts/scripts.js`
+  - Styling is in `styles/styles.css` (card UI, hover, and result cards)
+  - Pressing Enter in either input will submit (same as the Submit button)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If Statement Challenge</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome Portal</h2>
+
+    <label for="name">Enter your name:</label>
+    <input type="text" id="name" placeholder="Your name">
+
+  <label for="age">Enter your age:</label>
+  <!-- inputmode and pattern help mobile keyboards and hint numeric input -->
+  <input type="number" id="age" placeholder="Your age" inputmode="numeric" pattern="\d*">
+
+    <button id="submitBtn">Submit</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script src="scripts/scripts.js"></script>
+</body>
+</html>

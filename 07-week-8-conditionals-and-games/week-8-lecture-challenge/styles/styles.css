@@ -1,0 +1,217 @@
+/*
+  styles/styles.css
+
+  Purpose:
+  - Provide visual styling for the Welcome Portal: background, the input card (.container),
+    input styles, buttons, and the result/mini cards that appear after submission
+  - Uses clear section comments to make it easy to scan and tweak colors or spacing
+*/
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* polished dark blue-indigo background */
+  background: linear-gradient(135deg, #0b3d91 0%, #13284f 60%, #0b1832 100%);
+  color: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.container {
+  position: relative;
+  z-index: 0;
+  background-color: #ffffff;
+  color: #0b1730;
+  padding: 26px 32px;
+  border-radius: 16px; /* lovely rounded edges */
+  width: 340px;
+  text-align: center;
+  /* base shadow: soft right/bottom for a floating feel */
+  box-shadow: 8px 8px 22px rgba(11,23,50,0.20), -4px -4px 12px rgba(255,255,255,0.03);
+  /* avoid 3D context/rotations that can blur text */
+  transition: transform 320ms cubic-bezier(.2,.9,.2,1), box-shadow 320ms cubic-bezier(.2,.9,.2,1);
+  /* rendering hints to keep text crisp when the element moves */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* subtle accent glow sitting behind the card that appears on hover */
+.container::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 18px;
+  z-index: -1; /* behind the card */
+  background: radial-gradient(60% 60% at 10% 10%, rgba(11,97,214,0.12), rgba(6,30,70,0.04) 40%, rgba(255,255,255,0) 60%);
+  filter: blur(18px);
+  opacity: 0;
+  transition: opacity 360ms ease, transform 360ms ease;
+  pointer-events: none;
+}
+
+/* modern hover: lift, slight tilt, scale and layered colored shadows */
+.container:hover {
+  /* remove tilt/scale to prevent subpixel text blurring; only lift vertically */
+  transform: translateY(-8px) translateZ(0);
+  box-shadow:
+    0 14px 28px rgba(2,6,23,0.30), /* softer deep shadow */
+    0 6px 14px rgba(11,97,214,0.05), /* very subtle blue rim */
+    10px 10px 22px rgba(8,18,44,0.12); /* gentler directional shadow */
+}
+
+.container:hover::before {
+  opacity: 0.55; /* reduced glow so it's less intense */
+  transform: translateY(-3px) scale(1.006);
+}
+
+.container:active {
+  transform: translateY(-3px) translateZ(0);
+  box-shadow: 8px 8px 18px rgba(8,18,44,0.14), 0 3px 10px rgba(11,97,214,0.04);
+}
+
+/* ensure children don't create their own 3D rendering that could blur text */
+.container, .container * {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 10px 0 6px;
+  font-size: 0.92rem;
+  color: #23304a;
+}
+
+/* Inputs and textareas: always show a thin blue border */
+input[type="text"],
+input[type="number"],
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px; /* rounded input area */
+  border: 1px solid #0b61d6; /* thin blue line at all times */
+  background: #fbfdff;
+  box-shadow: inset 0 1px 3px rgba(15,23,42,0.04);
+  font-size: 0.95rem;
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  outline: none;
+  /* keep the blue border but add a soft glow on focus */
+  border-color: #0b61d6;
+  box-shadow: 0 8px 24px rgba(11,97,214,0.12), inset 0 1px 2px rgba(0,0,0,0.03);
+  transform: translateY(-1px);
+}
+
+/* Make textarea visually similar if present */
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(180deg,#0b61d6 0%,#0a48b3 100%);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(11,61,145,0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(11,61,145,0.28);
+}
+
+#message {
+  margin-top: 15px;
+  font-weight: 700;
+  min-height: 1.1em;
+}
+
+/* Result cards shown after submission */
+.result-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  color: #08203a;
+  width: 360px;
+  margin: 12px auto;
+  padding: 22px 26px;
+  border-radius: 14px;
+  box-shadow: 8px 10px 30px rgba(2,6,23,0.18), 0 6px 18px rgba(11,97,214,0.06);
+  text-align: center;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+
+.result-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.result-card p {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+}
+
+/* Smaller prompt card under the result asking about the quiz */
+.mini-card {
+  background: rgba(255,255,255,0.06);
+  color: #eaf4ff;
+  width: 320px;
+  margin: 10px auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(11,97,214,0.12);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.mini-card .quiz-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #cfe9ff;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary-small {
+  background: linear-gradient(180deg,#0b61d6 0%,#0a48b3 100%);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* subtle entrance animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeInUp 360ms ease forwards;
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
